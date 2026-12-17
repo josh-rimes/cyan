@@ -5,6 +5,7 @@ import { runInitCommand } from "./commands/init.js";
 import { runExplainCommand } from "./commands/expand.js";
 import { runLintCommand } from "./commands/lint.js";
 import { runBuildCommand } from "./commands/build.js";
+import { runHookInstall } from "./commands/hook.js";
 import { join, dirname } from "path";
 import { fileURLToPath } from "node:url";
 
@@ -33,6 +34,21 @@ program
       return;
     }
     console.log("Created .gitlab-ci.cyan.yml and cyan-snippets/");
+  });
+
+program
+  .command("hook")
+  .description("Manage Cyan's optional Git hooks")
+  .command("install")
+  .description("Install Cyan's pre-commit hook in the current Git repository")
+  .action(() => {
+    const result = runHookInstall({ cwd: process.cwd() });
+    if (!result.ok) {
+      console.error(`Error: ${result.error}`);
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`Installed Cyan pre-commit hook at ${result.hookPath}`);
   });
 
 program

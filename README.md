@@ -199,6 +199,14 @@ Exit code `1`. Same pattern (`Error: <message>`, exit `1`) applies to the two `c
 
 <br>
 
+### **`cyan hook install`**
+
+Installs Cyan's optional pre-commit hook in the current Git repository. Requires Cyan to be installed as a local project dependency. Refuses to overwrite an existing pre-commit hook.
+
+The hook builds the default `.gitlab-ci.cyan.yml` when it or `cyan-snippets/` files are staged. If the generated `.gitlab-ci.yml` changes, stage it and retry the commit. See the [hook setup and limitations](PRE-COMMIT.md).
+
+<br>
+
 ### **`cyan build <source> [-o|--output <path>]`**
 
 Expands all annotations in `<source>` and writes plain GitLab CI YAML. All-or-nothing: if any annotation fails to resolve, no file is written and the build is aborted before anything touches disk.
