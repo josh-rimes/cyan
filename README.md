@@ -9,6 +9,7 @@ Cyan is GitLab CI–only and CLI-only. It does not support GitHub Actions, Azure
 
 - [Installation](#installation)
 - [Quick Start](#quick-start)
+- [Optional Local Pre-commit Hook](PRE-COMMIT.md)
 - [Annotation Syntax](#annotation-syntax)
 - [Commands](#commands)
 - [Bundled Snippets](#bundled-snippets)
@@ -127,6 +128,10 @@ Error: cyan-snippets already exists and is not empty.
 ```
 
 <br>
+
+## Optional Local Pre-commit Hook
+
+See the [optional local pre-commit hook recipe](PRE-COMMIT.md) for setup instructions.
 
 ## Annotation Syntax
 
